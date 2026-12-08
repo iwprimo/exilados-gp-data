@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: exilados-gp-results
-  cancel-in-progress: true
+  # Não cancelar execução ativa no meio de coleta/rebase/push; apenas enfileirar no máximo uma pendente.
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -34,20 +35,34 @@ jobs:
 
       - name: Consultar corridas e gerar bundle privado
         env:
+          DAYS_WINDOW: "30"
+          MAX_RACES: "200"
           IDENTITY_BUNDLE_KEY: ${{ secrets.IDENTITY_INGEST_KEY }}
           IDENTITY_BUNDLE_REQUIRED: "1"
           IDENTITY_BUNDLE_OUTPUT: data/identities.enc.json
+          STALE_ALERT_HOURS: "2"
         run: python scripts/update_results.py
 
       - name: Publicar arquivos atualizados
+        run: python scripts/publish_results.py
+
+      - name: Verificar atraso de atualização e status final
+        if: always()
         run: |
-          if [ -z "$(git status --porcelain -- data/races.json data/identities.enc.json)" ]; then
-            echo "Nenhuma corrida ou identidade nova/alterada."
-            exit 0
-          fi
-          git config user.name "exilados-gp-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/races.json data/identities.enc.json
-          git commit -m "Atualiza resultados e identidades criptografadas [skip ci]"
-          git pull --rebase origin main || true
-          git push
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, ".")
+          import scripts.update_results as ur
+
+          delayed, age_hours = ur.check_output_delay_alert(Path("data/races.json"), ur.STALE_ALERT_HOURS)
+          if delayed:
+              msg = (
+                  f"Atraso de atualização em data/races.json: última coleta há "
+                  f"{age_hours if age_hours is not None else 'indisponível'}h "
+                  f"(limite de alerta {ur.STALE_ALERT_HOURS}h)."
+              )
+              print(f"::warning::{msg}")
+          else:
+              print(f"Atualização dentro da janela esperada (idade: {age_hours}h).")
+          PY

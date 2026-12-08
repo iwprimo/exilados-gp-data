@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Baixa e sanitiza as corridas dos últimos 7 dias do Exilados GP."""
+"""Baixa e sanitiza as corridas dos últimos 30 dias do Exilados GP."""
 
 from __future__ import annotations
 
 import base64
 import hashlib
+import http.client
 import json
 import os
+import random
 import re
+import socket
 import ssl
 import sys
 import time
@@ -15,28 +18,31 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 REMOTE_BASE = os.environ.get(
     "ACSM_BASE_URL", "https://usa4.assettohosting.com:50709"
 ).rstrip("/")
-DAYS = int(os.environ.get("DAYS_WINDOW", "7"))
+DAYS = int(os.environ.get("DAYS_WINDOW", "30"))
 MAX_PAGES = int(os.environ.get("MAX_PAGES", "100"))
-MAX_RACES = int(os.environ.get("MAX_RACES", "100"))
+MAX_RACES = int(os.environ.get("MAX_RACES", "200"))
 OUTPUT = Path(os.environ.get("OUTPUT_FILE", "data/races.json"))
 IDENTITY_BUNDLE_OUTPUT = Path(
     os.environ.get("IDENTITY_BUNDLE_OUTPUT", "data/identities.enc.json")
 )
-USER_AGENT = "Mozilla/5.0 (compatible; ExiladosGP-GitHubSync/1.5)"
+USER_AGENT = "Mozilla/5.0 (compatible; ExiladosGP-GitHubSync/1.6)"
 IDENTITY_BUNDLE_KEY = os.environ.get("IDENTITY_BUNDLE_KEY", "").strip()
 IDENTITY_BUNDLE_REQUIRED = os.environ.get(
     "IDENTITY_BUNDLE_REQUIRED", "1"
 ).strip().lower() in {"1", "true", "yes"}
 IDENTITY_BUNDLE_AAD = b"exilados-gp-identity-bundle-v1"
 REFRESH_STALE_HOURS = int(os.environ.get("REFRESH_STALE_HOURS", "24"))
+STALE_ALERT_HOURS = float(os.environ.get("STALE_ALERT_HOURS", "2"))
 
 IDENTITIES: dict[str, dict[str, Any]] = {}
 FALLBACK_DRIVER_IDS: set[str] = set()
@@ -44,6 +50,26 @@ FALLBACK_DRIVER_IDS: set[str] = set()
 # A documentação do ACSM limita a API a 5 requisições em 20 segundos.
 MIN_REQUEST_INTERVAL = float(os.environ.get("MIN_REQUEST_INTERVAL", "4.2"))
 _last_request_at = 0.0
+
+_STEAM_GUID_VALUE_RE = re.compile(r"\b7656119\d{10}\b")
+_SEVENTEEN_DIGITS_RE = re.compile(r"\b\d{17}\b")
+_FORBIDDEN_KEY_VALUE_RE = re.compile(
+    r'("(?:DriverGuid|Guid|steam_guid|steam_id)"\s*:\s*)"[^"]*"',
+    re.IGNORECASE,
+)
+_QUERY_SECRET_RE = re.compile(
+    r"([?&](?:token|key|secret|password|auth)=)[^&\s]+",
+    re.IGNORECASE,
+)
+_FORBIDDEN_PUBLIC_KEYS = {"driverguid", "guid", "steam_guid", "steam_id"}
+
+
+class SyncError(RuntimeError):
+    """Erro classificado de coleta, validação ou persistência."""
+
+    def __init__(self, classification: str, message: str) -> None:
+        super().__init__(message)
+        self.classification = classification
 
 
 def parse_date(value: str) -> datetime | None:
@@ -66,19 +92,105 @@ def throttle() -> None:
     _last_request_at = time.monotonic()
 
 
+def sanitize_log_text(text: Any) -> str:
+    """Remove Steam GUIDs, segredos e parâmetros sensíveis antes de registrar logs."""
+    cleaned = str(text or "")
+    if IDENTITY_BUNDLE_KEY and len(IDENTITY_BUNDLE_KEY) >= 4:
+        cleaned = cleaned.replace(IDENTITY_BUNDLE_KEY, "[REDACTED_KEY]")
+    cleaned = _FORBIDDEN_KEY_VALUE_RE.sub(r'\1"[REDACTED_GUID]"', cleaned)
+    cleaned = _STEAM_GUID_VALUE_RE.sub("[REDACTED_GUID]", cleaned)
+    cleaned = _SEVENTEEN_DIGITS_RE.sub("[REDACTED_ID17]", cleaned)
+    cleaned = _QUERY_SECRET_RE.sub(r"\1[REDACTED_SECRET]", cleaned)
+    return cleaned
+
+
 def response_preview(text: str, limit: int = 180) -> str:
-    compact = re.sub(r"\s+", " ", text).strip()
+    compact = re.sub(r"\s+", " ", sanitize_log_text(text)).strip()
     return compact[:limit] or "resposta vazia"
+
+
+def parse_retry_after(header_value: str | None) -> float | None:
+    """Interpreta Retry-After em segundos ou data HTTP (RFC 9110)."""
+    if not header_value:
+        return None
+    raw = str(header_value).strip()
+    if not raw:
+        return None
+    try:
+        seconds = float(raw)
+        return max(1.0, min(120.0, seconds))
+    except ValueError:
+        pass
+    try:
+        target = parsedate_to_datetime(raw)
+        if target.tzinfo is None:
+            target = target.replace(tzinfo=timezone.utc)
+        delta = (target.astimezone(timezone.utc) - datetime.now(timezone.utc)).total_seconds()
+        return max(1.0, min(120.0, delta))
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def backoff_with_jitter(
+    attempt: int,
+    base: float = 2.0,
+    cap: float = 60.0,
+    jitter_min: float = 0.2,
+    jitter_max: float = 1.0,
+) -> float:
+    exponential = min(cap, base * (2 ** max(0, attempt - 1)))
+    return min(cap + jitter_max, exponential + random.uniform(jitter_min, jitter_max))
+
+
+def is_timeout_exception(exc: BaseException) -> bool:
+    if isinstance(exc, (TimeoutError, socket.timeout)):
+        return True
+    if isinstance(exc, urllib.error.URLError):
+        reason = getattr(exc, "reason", None)
+        if isinstance(reason, (TimeoutError, socket.timeout)):
+            return True
+        if "timed out" in str(reason or exc).lower():
+            return True
+    return "timed out" in str(exc).lower()
 
 
 def atomic_write_text(path: Path, content: str, encoding: str = "utf-8") -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(f".tmp.{os.getpid()}.{time.time_ns()}")
-    tmp_path.write_text(content, encoding=encoding)
-    tmp_path.replace(path)
+    try:
+        with tmp_path.open("w", encoding=encoding, newline="\n") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        tmp_path.replace(path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def log_error(message: str) -> None:
+    print(sanitize_log_text(message), file=sys.stderr)
+
+
+def emit_gh_annotation(level: str, message: str) -> None:
+    safe = sanitize_log_text(message).replace("\n", " ")
+    if os.environ.get("GITHUB_ACTIONS", "").lower() == "true":
+        print(f"::{level}::{safe}", file=sys.stderr if level == "error" else sys.stdout)
+
+
+def write_step_summary(markdown: str) -> None:
+    summary_file = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+    if not summary_file:
+        return
+    try:
+        with Path(summary_file).open("a", encoding="utf-8") as handle:
+            handle.write(sanitize_log_text(markdown) + "\n")
+    except OSError:
+        pass
 
 
 def get_json(url: str, timeout: int = 45, attempts: int = 3) -> dict[str, Any]:
+    safe_url = sanitize_log_text(url)
     for attempt in range(1, attempts + 1):
         throttle()
         request = urllib.request.Request(
@@ -100,7 +212,7 @@ def get_json(url: str, timeout: int = 45, attempts: int = 3) -> dict[str, Any]:
                 raw = response.read()
 
             if status < 200 or status >= 300:
-                raise RuntimeError(f"HTTP {status} em {url}")
+                raise SyncError("http_error", f"HTTP {status} em {safe_url}")
 
             text = raw.decode("utf-8-sig", errors="replace")
             stripped = text.lstrip()
@@ -108,59 +220,90 @@ def get_json(url: str, timeout: int = 45, attempts: int = 3) -> dict[str, Any]:
             # Quando o Manager está fechado, a API costuma devolver a página
             # de login em HTML, embora o navegador autenticado mostre JSON.
             if stripped.startswith("<") or "text/html" in content_type.lower():
-                raise RuntimeError(
+                raise SyncError(
+                    "html_login_response",
                     "O endpoint devolveu HTML em vez de JSON. "
                     "Ative Public Access/Make Open em Server > Accounts e "
                     "libere as permissões Results Api List e Results Download. "
-                    f"Início da resposta: {response_preview(text)}"
+                    f"Início da resposta: {response_preview(text)}",
                 )
 
             try:
                 payload = json.loads(text)
             except json.JSONDecodeError as exc:
-                raise RuntimeError(
+                raise SyncError(
+                    "invalid_json",
                     "Resposta não é um JSON válido. "
                     f"Content-Type: {content_type or 'não informado'}. "
-                    f"Início da resposta: {response_preview(text)}"
+                    f"Tamanho: {len(raw)} bytes (linha {exc.lineno}, coluna {exc.colno}). "
+                    f"Início da resposta: {response_preview(text)}",
                 ) from exc
 
             if not isinstance(payload, dict):
-                raise RuntimeError(f"Resposta JSON inválida em {url}")
+                raise SyncError("invalid_json", f"Resposta JSON inválida (objeto esperado) em {safe_url}")
 
             return payload
 
         except urllib.error.HTTPError as exc:
+            headers = getattr(exc, "headers", None) or {}
+            retry_after_header = headers.get("Retry-After") if hasattr(headers, "get") else None
+            retry_after = parse_retry_after(retry_after_header)
+
             if exc.code in {401, 403}:
-                raise RuntimeError(
-                    f"HTTP {exc.code} (Autenticação/Permissão recusada) em {url}"
+                raise SyncError(
+                    "auth_error",
+                    f"HTTP {exc.code} (Autenticação/Permissão recusada) em {safe_url}",
                 ) from exc
-            if exc.code == 429 and attempt < attempts:
-                retry_after = exc.headers.get("Retry-After")
-                try:
-                    wait = max(5, min(120, int(retry_after or 20)))
-                except ValueError:
-                    wait = 20
-                print(f"Limite da API atingido (HTTP 429); aguardando {wait}s...", file=sys.stderr)
-                time.sleep(wait)
-                continue
-            if exc.code >= 500 and attempt < attempts:
-                wait = (2 ** attempt) + 1
-                print(f"Erro {exc.code} no servidor; retentando em {wait}s...", file=sys.stderr)
-                time.sleep(wait)
-                continue
-            raise RuntimeError(f"HTTP {exc.code} em {url}") from exc
-        except (urllib.error.URLError, TimeoutError) as exc:
+
+            if exc.code == 429:
+                if attempt < attempts:
+                    if retry_after is not None:
+                        wait = round(retry_after + random.uniform(0.0, 0.5), 2)
+                    else:
+                        wait = round(
+                            backoff_with_jitter(attempt, base=20.0, cap=120.0, jitter_min=0.5, jitter_max=2.5),
+                            2,
+                        )
+                    log_error(
+                        f"Limite da API atingido (HTTP 429); tentativa {attempt}/{attempts}, aguardando {wait:.2f}s..."
+                    )
+                    time.sleep(wait)
+                    continue
+                raise SyncError(
+                    "rate_limit",
+                    f"HTTP 429 (Limite de requisições excedido após {attempts} tentativas) em {safe_url}",
+                ) from exc
+
+            if exc.code >= 500:
+                if attempt < attempts:
+                    base_wait = backoff_with_jitter(attempt, base=2.0, cap=60.0)
+                    wait = round(max(base_wait, retry_after or 0.0), 2)
+                    log_error(
+                        f"Erro {exc.code} no servidor; tentativa {attempt}/{attempts}, retentando em {wait:.2f}s..."
+                    )
+                    time.sleep(wait)
+                    continue
+                raise SyncError(
+                    "server_error",
+                    f"HTTP {exc.code} (Erro no servidor após {attempts} tentativas) em {safe_url}",
+                ) from exc
+
+            raise SyncError("http_error", f"HTTP {exc.code} em {safe_url}") from exc
+
+        except (urllib.error.URLError, TimeoutError, socket.timeout, http.client.HTTPException, ssl.SSLError, OSError) as exc:
+            timeout_err = is_timeout_exception(exc)
+            classification = "timeout" if timeout_err else "network_error"
             if attempt < attempts:
-                wait = (2 ** attempt) * 2
-                print(
-                    f"Tentativa {attempt}/{attempts} falhou ({exc}); aguardando {wait}s...",
-                    file=sys.stderr,
+                wait = round(backoff_with_jitter(attempt, base=2.0, cap=60.0), 2)
+                log_error(
+                    f"Tentativa {attempt}/{attempts} falhou [{classification}] ({exc}); aguardando {wait:.2f}s..."
                 )
                 time.sleep(wait)
                 continue
-            raise RuntimeError(f"Falha de conexão com {url}: {exc}") from exc
+            label = "Timeout na consulta" if timeout_err else "Falha de conexão"
+            raise SyncError(classification, f"{label} com {safe_url}: {sanitize_log_text(exc)}") from exc
 
-    raise RuntimeError(f"Não foi possível consultar {url}")
+    raise SyncError("network_error", f"Não foi possível consultar {safe_url}")
 
 
 def canonical_steam_guid(value: Any) -> str:
@@ -360,8 +503,9 @@ def identity_content_without_timestamp(payload: dict[str, Any]) -> str:
 
 def identity_bundle_key_bytes() -> bytes:
     if not IDENTITY_BUNDLE_KEY:
-        raise RuntimeError(
-            "Configure o secret IDENTITY_INGEST_KEY usado como chave do bundle privado."
+        raise SyncError(
+            "aes_key_missing",
+            "Configure o secret IDENTITY_INGEST_KEY usado como chave do bundle privado.",
         )
     return hashlib.sha256(IDENTITY_BUNDLE_KEY.encode("utf-8")).digest()
 
@@ -369,10 +513,28 @@ def identity_bundle_key_bytes() -> bytes:
 def decrypt_identity_bundle(path: Path) -> dict[str, Any] | None:
     if not path.exists():
         return None
+    if not IDENTITY_BUNDLE_KEY:
+        if IDENTITY_BUNDLE_REQUIRED:
+            raise SyncError(
+                "aes_key_missing",
+                "Chave do bundle de identidades não configurada para ler o arquivo existente.",
+            )
+        return None
     try:
         bundle = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(bundle, dict) or int(bundle.get("version") or 0) != 1:
-            return None
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SyncError(
+            "identity_bundle_corrupted",
+            "Bundle de identidades existente está corrompido ou ilegível; preservação mantida sem sobrescrever.",
+        ) from exc
+
+    if not isinstance(bundle, dict) or int(bundle.get("version") or 0) != 1:
+        raise SyncError(
+            "identity_bundle_corrupted",
+            "Formato ou versão inválida no bundle de identidades existente; preservação mantida sem sobrescrever.",
+        )
+
+    try:
         nonce = base64.b64decode(str(bundle.get("nonce") or ""), validate=True)
         ciphertext = base64.b64decode(
             str(bundle.get("ciphertext") or ""), validate=True
@@ -382,34 +544,48 @@ def decrypt_identity_bundle(path: Path) -> dict[str, Any] | None:
             nonce, ciphertext + tag, IDENTITY_BUNDLE_AAD
         )
         payload = json.loads(plaintext.decode("utf-8"))
-        return payload if isinstance(payload, dict) else None
-    except Exception:
-        return None
+    except (InvalidTag, ValueError, TypeError, json.JSONDecodeError) as exc:
+        raise SyncError(
+            "aes_key_invalid",
+            "Chave AES inválida ou falha de integridade ao descriptografar bundle de identidades; preservação mantida sem sobrescrever.",
+        ) from exc
+
+    if not isinstance(payload, dict) or not isinstance(payload.get("drivers"), list):
+        raise SyncError(
+            "identity_bundle_corrupted",
+            "Conteúdo interno inválido no bundle de identidades existente.",
+        )
+    return payload
 
 
 def load_existing_identities() -> None:
     """Preserva identidades conhecidas carregando o bundle anterior se existente."""
-    if not IDENTITY_BUNDLE_KEY or not IDENTITY_BUNDLE_OUTPUT.exists():
+    if not IDENTITY_BUNDLE_KEY:
+        if IDENTITY_BUNDLE_REQUIRED:
+            raise SyncError(
+                "aes_key_missing",
+                "Chave do bundle de identidades não configurada.",
+            )
         return
-    try:
-        previous = decrypt_identity_bundle(IDENTITY_BUNDLE_OUTPUT)
-        if isinstance(previous, dict) and isinstance(previous.get("drivers"), list):
-            for record in previous["drivers"]:
+    if not IDENTITY_BUNDLE_OUTPUT.exists():
+        return
+    previous = decrypt_identity_bundle(IDENTITY_BUNDLE_OUTPUT)
+    if isinstance(previous, dict) and isinstance(previous.get("drivers"), list):
+        for record in previous["drivers"]:
+            if isinstance(record, dict):
                 driver_id = record.get("driver_id")
-                if driver_id and isinstance(record, dict):
+                if driver_id:
                     IDENTITIES[driver_id] = record
-            print(f"Identidades prévias carregadas: {len(IDENTITIES)}")
-    except Exception as exc:
-        print(f"Aviso ao carregar bundle prévio: {exc}", file=sys.stderr)
+        print(f"Identidades prévias carregadas: {len(IDENTITIES)}")
 
 
-def write_identity_bundle(payload: dict[str, Any]) -> bool:
+def prepare_identity_bundle_text(payload: dict[str, Any]) -> str | None:
     if not IDENTITY_BUNDLE_KEY:
         message = "Chave do bundle de identidades não configurada."
         if IDENTITY_BUNDLE_REQUIRED:
-            raise RuntimeError(message)
-        print(f"Aviso: {message}", file=sys.stderr)
-        return False
+            raise SyncError("aes_key_missing", message)
+        log_error(f"Aviso: {message}")
+        return None
 
     previous = decrypt_identity_bundle(IDENTITY_BUNDLE_OUTPUT)
     if (
@@ -418,7 +594,7 @@ def write_identity_bundle(payload: dict[str, Any]) -> bool:
         == identity_content_without_timestamp(payload)
     ):
         print("Nenhuma mudança nas identidades capturadas.")
-        return False
+        return None
 
     plaintext = json.dumps(
         payload, ensure_ascii=False, separators=(",", ":")
@@ -439,16 +615,148 @@ def write_identity_bundle(payload: dict[str, Any]) -> bool:
         "ciphertext": base64.b64encode(ciphertext).decode("ascii"),
         "tag": base64.b64encode(tag).decode("ascii"),
     }
-    atomic_write_text(
-        IDENTITY_BUNDLE_OUTPUT,
-        json.dumps(bundle, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    return json.dumps(bundle, ensure_ascii=False, indent=2)
+
+
+def write_identity_bundle(payload: dict[str, Any]) -> bool:
+    bundle_text = prepare_identity_bundle_text(payload)
+    if bundle_text is None:
+        return False
+    atomic_write_text(IDENTITY_BUNDLE_OUTPUT, bundle_text, encoding="utf-8")
+    driver_count = len(payload.get("drivers") or [])
     print(
         f"Bundle privado atualizado: {IDENTITY_BUNDLE_OUTPUT} "
-        f"({bundle['driver_count']} identidades, conteúdo criptografado)"
+        f"({driver_count} identidades, conteúdo criptografado)"
     )
     return True
+
+
+def _contains_forbidden_public_data(node: Any) -> str | None:
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if str(key).lower() in _FORBIDDEN_PUBLIC_KEYS:
+                return f"chave proibida '{key}'"
+            found = _contains_forbidden_public_data(value)
+            if found:
+                return found
+    elif isinstance(node, list):
+        for item in node:
+            found = _contains_forbidden_public_data(item)
+            if found:
+                return found
+    elif isinstance(node, str):
+        if _STEAM_GUID_VALUE_RE.search(node):
+            return "SteamID64 detectado em campo textual"
+    return None
+
+
+def validate_public_payload(payload: dict[str, Any]) -> str:
+    """Valida o contrato público consumido pelo site e bloqueia qualquer vazamento de GUID."""
+    if not isinstance(payload, dict) or payload.get("ok") is not True:
+        raise SyncError("public_contract_error", "Payload público inválido: 'ok' deve ser true.")
+    if payload.get("status") not in {"online", "empty_window"}:
+        raise SyncError("public_contract_error", "Payload público inválido: 'status' desconhecido.")
+    if not isinstance(payload.get("races"), list):
+        raise SyncError("public_contract_error", "Payload público inválido: 'races' deve ser lista.")
+    if payload.get("race_count") != len(payload["races"]):
+        raise SyncError("public_contract_error", "Payload público inválido: 'race_count' inconsistente.")
+
+    for idx, race in enumerate(payload["races"]):
+        if not isinstance(race, dict):
+            raise SyncError("public_contract_error", f"Corrida #{idx} inválida no payload público.")
+        for required_key in ("Type", "Date", "SessionFile", "TrackName", "Result", "Laps", "Events"):
+            if required_key not in race:
+                raise SyncError(
+                    "public_contract_error",
+                    f"Campo obrigatório '{required_key}' ausente na corrida #{idx}.",
+                )
+
+    violation = _contains_forbidden_public_data(payload)
+    if violation:
+        raise SyncError(
+            "guid_leak_prevented",
+            f"Bloqueio de segurança: {violation} no payload público.",
+        )
+
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2)
+    if _STEAM_GUID_VALUE_RE.search(serialized):
+        raise SyncError(
+            "guid_leak_prevented",
+            "Bloqueio de segurança: padrão de SteamID64 detectado no JSON público serializado.",
+        )
+    return serialized
+
+
+def commit_outputs_with_rollback(
+    bundle_text: str | None,
+    races_text: str | None,
+) -> tuple[bool, bool]:
+    """Escreve bundle privado e JSON público atomicamente com rollback em caso de falha."""
+    targets: list[tuple[Path, str]] = []
+    if bundle_text is not None:
+        targets.append((IDENTITY_BUNDLE_OUTPUT, bundle_text))
+    if races_text is not None:
+        targets.append((OUTPUT, races_text))
+
+    if not targets:
+        return False, False
+
+    backups: dict[Path, bytes | None] = {}
+    for path, _ in targets:
+        backups[path] = path.read_bytes() if path.exists() else None
+
+    written: list[Path] = []
+    try:
+        for path, content in targets:
+            atomic_write_text(path, content, encoding="utf-8")
+            written.append(path)
+    except BaseException:
+        for path in reversed(written):
+            previous_bytes = backups.get(path)
+            if previous_bytes is None:
+                path.unlink(missing_ok=True)
+            else:
+                tmp_restore = path.with_suffix(f".rollback.{os.getpid()}.{time.time_ns()}")
+                try:
+                    tmp_restore.write_bytes(previous_bytes)
+                    tmp_restore.replace(path)
+                except BaseException:
+                    tmp_restore.unlink(missing_ok=True)
+        raise
+
+    return bundle_text is not None, races_text is not None
+
+
+def load_cached_races_by_session(output_path: Path = OUTPUT) -> dict[str, dict[str, Any]]:
+    """Reaproveita corridas já sanitizadas em data/races.json para evitar redownloads no ACSM."""
+    if not output_path.exists():
+        return {}
+    try:
+        data = json.loads(output_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(data, dict) or data.get("ok") is not True or not isinstance(data.get("races"), list):
+        return {}
+
+    cached: dict[str, dict[str, Any]] = {}
+    for race in data["races"]:
+        if not isinstance(race, dict):
+            continue
+        session_file = str(race.get("SessionFile") or "").strip()
+        results = race.get("Result")
+        if (
+            not session_file
+            or not isinstance(results, list)
+            or not results
+            or "Events" not in race
+            or "Laps" not in race
+        ):
+            continue
+        if _contains_forbidden_public_data(race) is not None:
+            continue
+        cached[session_file] = race
+        cached.setdefault(Path(session_file).stem, race)
+    return cached
 
 
 def fetch_recent_races() -> list[dict[str, Any]]:
@@ -491,8 +799,14 @@ def fetch_recent_races() -> list[dict[str, Any]]:
         if not page_has_recent or len(selected) >= MAX_RACES:
             break
 
+    cached_by_session = load_cached_races_by_session(OUTPUT)
     races: list[dict[str, Any]] = []
     for path, metadata in selected.items():
+        session_stem = Path(path).stem
+        cached_race = cached_by_session.get(session_stem)
+        if cached_race is not None:
+            races.append(cached_race)
+            continue
         raw = get_json(f"{REMOTE_BASE}{path}")
         clean = sanitize_race(raw, metadata)
         if clean["Result"]:
@@ -528,14 +842,35 @@ def should_update_output(old: dict[str, Any], new: dict[str, Any]) -> bool:
     return age >= timedelta(hours=REFRESH_STALE_HOURS)
 
 
+def check_output_delay_alert(
+    output_path: Path = OUTPUT,
+    alert_hours: float = STALE_ALERT_HOURS,
+) -> tuple[bool, float | None]:
+    """Verifica se o arquivo público está atrasado além de alert_hours."""
+    if not output_path.exists():
+        return True, None
+    try:
+        data = json.loads(output_path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return True, None
+        generated = parse_date(str(data.get("generated_at") or ""))
+        if generated is None:
+            return True, None
+        age_hours = max(0.0, (datetime.now(timezone.utc) - generated).total_seconds() / 3600.0)
+        return age_hours >= alert_hours, round(age_hours, 2)
+    except (OSError, json.JSONDecodeError):
+        return True, None
+
+
 def main() -> int:
+    started_at = time.monotonic()
     try:
         load_existing_identities()
         races = fetch_recent_races()
         generated_at = datetime.now(timezone.utc).isoformat()
 
-        # Atualiza bundle de identidades se configurado
-        write_identity_bundle(private_identity_payload(generated_at))
+        identity_payload = private_identity_payload(generated_at)
+        bundle_text = prepare_identity_bundle_text(identity_payload)
 
         status = "online" if races else "empty_window"
         payload = {
@@ -552,24 +887,88 @@ def main() -> int:
             "races": races,
         }
 
+        races_text: str | None = validate_public_payload(payload)
         if OUTPUT.exists():
             try:
                 old = json.loads(OUTPUT.read_text(encoding="utf-8"))
                 if isinstance(old, dict) and not should_update_output(old, payload):
-                    print("Nenhuma mudança relevante nos resultados nem necessidade de keepalive.")
-                    return 0
+                    races_text = None
             except (OSError, json.JSONDecodeError):
                 pass
 
-        atomic_write_text(
-            OUTPUT,
-            json.dumps(payload, ensure_ascii=False, indent=2),
-            encoding="utf-8",
+        bundle_written, races_written = commit_outputs_with_rollback(bundle_text, races_text)
+
+        if bundle_written:
+            print(
+                f"Bundle privado atualizado: {IDENTITY_BUNDLE_OUTPUT} "
+                f"({len(identity_payload['drivers'])} identidades, conteúdo criptografado)"
+            )
+        if races_written:
+            print(f"Arquivo atualizado: {OUTPUT} ({len(races)} corridas, status: {status})")
+        else:
+            print("Nenhuma mudança relevante nos resultados nem necessidade de keepalive.")
+
+        delayed, age_hours = check_output_delay_alert(OUTPUT, STALE_ALERT_HOURS)
+        duration_ms = int((time.monotonic() - started_at) * 1000)
+        if delayed and age_hours is not None:
+            delay_msg = (
+                f"Alerta de atraso de atualização: carimbo público em {OUTPUT} tem {age_hours:.2f}h "
+                f"(limite {STALE_ALERT_HOURS:.1f}h; keepalive configurado em {REFRESH_STALE_HOURS}h)."
+            )
+            print(delay_msg, file=sys.stderr)
+            emit_gh_annotation("warning", delay_msg)
+
+        print(
+            f"[SYNC_STATUS] result=ok status={status} races={len(races)} "
+            f"identities={len(IDENTITIES)} fallback={len(FALLBACK_DRIVER_IDS)} "
+            f"public_updated={races_written} bundle_updated={bundle_written} "
+            f"age_hours={age_hours if age_hours is not None else 'n/a'} "
+            f"delay_alert={delayed} duration_ms={duration_ms}"
         )
-        print(f"Arquivo atualizado: {OUTPUT} ({len(races)} corridas, status: {status})")
+        write_step_summary(
+            "### Sincronização Exilados GP\n"
+            f"- **Resultado:** sucesso (`{status}`)\n"
+            f"- **Corridas na janela ({DAYS}d):** {len(races)}\n"
+            f"- **Arquivo público atualizado:** {'sim' if races_written else 'não (sem alteração/keepalive)'}\n"
+            f"- **Idade atual de `data/races.json`:** {age_hours if age_hours is not None else 'indisponível'} h\n"
+            f"- **Alerta de atraso (> {STALE_ALERT_HOURS:.1f}h):** {'sim' if delayed else 'não'}\n"
+        )
         return 0
-    except (RuntimeError, ValueError) as error:
-        print(f"Erro: {error}", file=sys.stderr)
+    except KeyboardInterrupt:
+        duration_ms = int((time.monotonic() - started_at) * 1000)
+        log_error(
+            f"Execução cancelada/interrompida (KeyboardInterrupt) após {duration_ms}ms; "
+            "arquivos públicos preservados."
+        )
+        return 130
+    except (SyncError, RuntimeError, ValueError, OSError) as error:
+        classification = getattr(error, "classification", "runtime_error")
+        safe_err = sanitize_log_text(error)
+        delayed, age_hours = check_output_delay_alert(OUTPUT, STALE_ALERT_HOURS)
+        duration_ms = int((time.monotonic() - started_at) * 1000)
+
+        log_error(f"Erro [{classification}]: {safe_err}")
+        if delayed:
+            delay_msg = (
+                f"Alerta de atraso de atualização após falha [{classification}]: "
+                f"última atualização válida há {age_hours if age_hours is not None else 'indisponível'}h "
+                f"(dados anteriores preservados)."
+            )
+            log_error(delay_msg)
+            emit_gh_annotation("warning", delay_msg)
+        emit_gh_annotation("error", f"Falha na coleta [{classification}]: {safe_err}")
+        log_error(
+            f"[SYNC_STATUS] result=error classification={classification} "
+            f"age_hours={age_hours if age_hours is not None else 'n/a'} "
+            f"delay_alert={delayed} duration_ms={duration_ms}"
+        )
+        write_step_summary(
+            "### Sincronização Exilados GP — FALHA\n"
+            f"- **Classificação:** `{classification}`\n"
+            f"- **Detalhe sanitizado:** {safe_err}\n"
+            f"- **Integridade de `data/races.json`:** preservada (sem sobrescrita)\n"
+            f"- **Idade do último dado válido:** {age_hours if age_hours is not None else 'indisponível'} h\n"
+        )
         return 1
 
 
