@@ -1,9 +1,9 @@
 {
   "ok": true,
   "status": "online",
-  "generated_at": "2026-12-17T06:17:56.350136+00:00",
+  "generated_at": "2026-12-18T01:31:50.632657+00:00",
   "window_days": 30,
-  "race_count": 38,
+  "race_count": 37,
   "identity_summary": {
     "steam_guid_captured": 58,
     "name_fallback": 0,
@@ -71958,150 +71958,6 @@
             "X": 305.3607,
             "Y": 41.836517,
             "Z": -110.34166
-          }
-        }
-      ]
-    },
-    {
-      "Type": "RACE",
-      "Date": "2026-11-17T19:59:00-05:00",
-      "SessionFile": "2026_11_17_19_59_RACE",
-      "TrackName": "lilski_watkins_glen",
-      "TrackConfig": "boot",
-      "Result": [
-        {
-          "DriverId": "driver-2c0fa4e5dcf9f98ac305",
-          "IdentityType": "steam_guid",
-          "DriverName": "Pipoca do Thi",
-          "BestLap": 106587,
-          "TotalTime": 609338,
-          "NumLaps": 5,
-          "GridPosition": 1,
-          "CarModel": "ac_friends_honda_nsx_gt3_evo",
-          "Disqualified": false,
-          "HasPenalty": false
-        }
-      ],
-      "Laps": [
-        {
-          "DriverId": "driver-2c0fa4e5dcf9f98ac305",
-          "IdentityType": "steam_guid",
-          "DriverName": "Pipoca do Thi",
-          "LapTime": 159612,
-          "Cuts": 0,
-          "Sectors": [
-            77387,
-            41068,
-            41157
-          ],
-          "Timestamp": 1794963037,
-          "CarModel": "ac_friends_honda_nsx_gt3_evo",
-          "Tyre": "S8M"
-        },
-        {
-          "DriverId": "driver-2c0fa4e5dcf9f98ac305",
-          "IdentityType": "steam_guid",
-          "DriverName": "Pipoca do Thi",
-          "LapTime": 113355,
-          "Cuts": 0,
-          "Sectors": [
-            24606,
-            47371,
-            41378
-          ],
-          "Timestamp": 1794963151,
-          "CarModel": "ac_friends_honda_nsx_gt3_evo",
-          "Tyre": "S8M"
-        },
-        {
-          "DriverId": "driver-2c0fa4e5dcf9f98ac305",
-          "IdentityType": "steam_guid",
-          "DriverName": "Pipoca do Thi",
-          "LapTime": 106587,
-          "Cuts": 0,
-          "Sectors": [
-            24390,
-            41075,
-            41122
-          ],
-          "Timestamp": 1794963257,
-          "CarModel": "ac_friends_honda_nsx_gt3_evo",
-          "Tyre": "S8M"
-        },
-        {
-          "DriverId": "driver-2c0fa4e5dcf9f98ac305",
-          "IdentityType": "steam_guid",
-          "DriverName": "Pipoca do Thi",
-          "LapTime": 106812,
-          "Cuts": 0,
-          "Sectors": [
-            24412,
-            40532,
-            41868
-          ],
-          "Timestamp": 1794963364,
-          "CarModel": "ac_friends_honda_nsx_gt3_evo",
-          "Tyre": "S8M"
-        },
-        {
-          "DriverId": "driver-2c0fa4e5dcf9f98ac305",
-          "IdentityType": "steam_guid",
-          "DriverName": "Pipoca do Thi",
-          "LapTime": 123052,
-          "Cuts": 0,
-          "Sectors": [
-            24822,
-            40211,
-            58019
-          ],
-          "Timestamp": 1794963487,
-          "CarModel": "ac_friends_honda_nsx_gt3_evo",
-          "Tyre": "S8M"
-        }
-      ],
-      "Events": [
-        {
-          "Type": "COLLISION_WITH_ENV",
-          "Timestamp": 1794963345,
-          "AfterSessionEnd": false,
-          "CarId": 13,
-          "OtherCarId": 0,
-          "Driver": {
-            "Id": "driver-2c0fa4e5dcf9f98ac305",
-            "IdentityType": "steam_guid",
-            "Name": "Pipoca do Thi"
-          },
-          "OtherDriver": {
-            "Id": "driver-7a115c3ef9b2810403c3",
-            "IdentityType": "name_fallback",
-            "Name": ""
-          },
-          "WorldPosition": {
-            "X": -49.929653,
-            "Y": 9.432255,
-            "Z": 127.56379
-          }
-        },
-        {
-          "Type": "COLLISION_WITH_ENV",
-          "Timestamp": 1794963500,
-          "AfterSessionEnd": false,
-          "CarId": 13,
-          "OtherCarId": 0,
-          "Driver": {
-            "Id": "driver-2c0fa4e5dcf9f98ac305",
-            "IdentityType": "steam_guid",
-            "Name": "Pipoca do Thi"
-          },
-          "OtherDriver": {
-            "Id": "driver-7a115c3ef9b2810403c3",
-            "IdentityType": "name_fallback",
-            "Name": ""
-          },
-          "WorldPosition": {
-            "X": -388.8133,
-            "Y": 2.3546314,
-            "Z": -798.3722
           }
         }
       ]
