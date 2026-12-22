@@ -1,15 +1,754 @@
 {
   "ok": true,
   "status": "online",
-  "generated_at": "2026-12-21T19:26:50.891961+00:00",
+  "generated_at": "2026-12-22T01:41:12.208026+00:00",
   "window_days": 30,
   "race_count": 26,
   "identity_summary": {
-    "steam_guid_captured": 58,
-    "name_fallback": 0,
+    "steam_guid_captured": 60,
+    "name_fallback": 1,
     "raw_steam_ids_public": false
   },
   "races": [
+    {
+      "Type": "RACE",
+      "Date": "2026-12-21T19:22:00-05:00",
+      "SessionFile": "2026_12_21_19_22_RACE",
+      "TrackName": "vhe_interlagos",
+      "TrackConfig": "acf_gp",
+      "Result": [
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "BestLap": 91005,
+          "TotalTime": 742180,
+          "NumLaps": 8,
+          "GridPosition": 2,
+          "CarModel": "ks_bmw_m4_gt3_2022",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-fe9327deed6b75f9e634",
+          "IdentityType": "steam_guid",
+          "DriverName": "hades",
+          "BestLap": 91041,
+          "TotalTime": 747124,
+          "NumLaps": 8,
+          "GridPosition": 4,
+          "CarModel": "ford_mustang_gt3_2024",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-3e5a0cb479faa82ad920",
+          "IdentityType": "steam_guid",
+          "DriverName": "Arthur Justini",
+          "BestLap": 91901,
+          "TotalTime": 751446,
+          "NumLaps": 8,
+          "GridPosition": 3,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-3b3e6900f672ec05d9a1",
+          "IdentityType": "steam_guid",
+          "DriverName": "Primo",
+          "BestLap": 93816,
+          "TotalTime": 766399,
+          "NumLaps": 8,
+          "GridPosition": 1,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Disqualified": false,
+          "HasPenalty": true
+        }
+      ],
+      "Laps": [
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 100646,
+          "Cuts": 0,
+          "Sectors": [
+            26019,
+            51412,
+            23215
+          ],
+          "Timestamp": 1797898267,
+          "CarModel": "ks_bmw_m4_gt3_2022",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3e5a0cb479faa82ad920",
+          "IdentityType": "steam_guid",
+          "DriverName": "Arthur Justini",
+          "LapTime": 102072,
+          "Cuts": 0,
+          "Sectors": [
+            26642,
+            52083,
+            23347
+          ],
+          "Timestamp": 1797898269,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3b3e6900f672ec05d9a1",
+          "IdentityType": "steam_guid",
+          "DriverName": "Primo",
+          "LapTime": 103124,
+          "Cuts": 0,
+          "Sectors": [
+            25959,
+            53190,
+            23975
+          ],
+          "Timestamp": 1797898270,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-fe9327deed6b75f9e634",
+          "IdentityType": "steam_guid",
+          "DriverName": "hades",
+          "LapTime": 103659,
+          "Cuts": 0,
+          "Sectors": [
+            27194,
+            53353,
+            23112
+          ],
+          "Timestamp": 1797898270,
+          "CarModel": "ford_mustang_gt3_2024",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 93292,
+          "Cuts": 0,
+          "Sectors": [
+            19195,
+            50954,
+            23143
+          ],
+          "Timestamp": 1797898361,
+          "CarModel": "ks_bmw_m4_gt3_2022",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3e5a0cb479faa82ad920",
+          "IdentityType": "steam_guid",
+          "DriverName": "Arthur Justini",
+          "LapTime": 93140,
+          "Cuts": 0,
+          "Sectors": [
+            19467,
+            50188,
+            23485
+          ],
+          "Timestamp": 1797898362,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-fe9327deed6b75f9e634",
+          "IdentityType": "steam_guid",
+          "DriverName": "hades",
+          "LapTime": 91615,
+          "Cuts": 0,
+          "Sectors": [
+            19296,
+            49342,
+            22977
+          ],
+          "Timestamp": 1797898362,
+          "CarModel": "ford_mustang_gt3_2024",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3b3e6900f672ec05d9a1",
+          "IdentityType": "steam_guid",
+          "DriverName": "Primo",
+          "LapTime": 94376,
+          "Cuts": 0,
+          "Sectors": [
+            19690,
+            51269,
+            23417
+          ],
+          "Timestamp": 1797898364,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 92593,
+          "Cuts": 0,
+          "Sectors": [
+            20062,
+            49473,
+            23058
+          ],
+          "Timestamp": 1797898453,
+          "CarModel": "ks_bmw_m4_gt3_2022",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-fe9327deed6b75f9e634",
+          "IdentityType": "steam_guid",
+          "DriverName": "hades",
+          "LapTime": 93497,
+          "Cuts": 0,
+          "Sectors": [
+            20066,
+            50445,
+            22986
+          ],
+          "Timestamp": 1797898456,
+          "CarModel": "ford_mustang_gt3_2024",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3e5a0cb479faa82ad920",
+          "IdentityType": "steam_guid",
+          "DriverName": "Arthur Justini",
+          "LapTime": 93688,
+          "Cuts": 0,
+          "Sectors": [
+            20073,
+            50129,
+            23486
+          ],
+          "Timestamp": 1797898456,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3b3e6900f672ec05d9a1",
+          "IdentityType": "steam_guid",
+          "DriverName": "Primo",
+          "LapTime": 94304,
+          "Cuts": 0,
+          "Sectors": [
+            20072,
+            50959,
+            23273
+          ],
+          "Timestamp": 1797898459,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 91005,
+          "Cuts": 0,
+          "Sectors": [
+            19130,
+            48934,
+            22941
+          ],
+          "Timestamp": 1797898544,
+          "CarModel": "ks_bmw_m4_gt3_2022",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-fe9327deed6b75f9e634",
+          "IdentityType": "steam_guid",
+          "DriverName": "hades",
+          "LapTime": 92113,
+          "Cuts": 0,
+          "Sectors": [
+            19461,
+            49648,
+            23004
+          ],
+          "Timestamp": 1797898548,
+          "CarModel": "ford_mustang_gt3_2024",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3e5a0cb479faa82ad920",
+          "IdentityType": "steam_guid",
+          "DriverName": "Arthur Justini",
+          "LapTime": 93776,
+          "Cuts": 0,
+          "Sectors": [
+            19950,
+            49977,
+            23849
+          ],
+          "Timestamp": 1797898549,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3b3e6900f672ec05d9a1",
+          "IdentityType": "steam_guid",
+          "DriverName": "Primo",
+          "LapTime": 94845,
+          "Cuts": 0,
+          "Sectors": [
+            19654,
+            50548,
+            24643
+          ],
+          "Timestamp": 1797898553,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 91147,
+          "Cuts": 0,
+          "Sectors": [
+            18972,
+            49157,
+            23018
+          ],
+          "Timestamp": 1797898635,
+          "CarModel": "ks_bmw_m4_gt3_2022",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-fe9327deed6b75f9e634",
+          "IdentityType": "steam_guid",
+          "DriverName": "hades",
+          "LapTime": 92053,
+          "Cuts": 0,
+          "Sectors": [
+            19284,
+            49338,
+            23431
+          ],
+          "Timestamp": 1797898640,
+          "CarModel": "ford_mustang_gt3_2024",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3e5a0cb479faa82ad920",
+          "IdentityType": "steam_guid",
+          "DriverName": "Arthur Justini",
+          "LapTime": 92279,
+          "Cuts": 0,
+          "Sectors": [
+            19433,
+            49464,
+            23382
+          ],
+          "Timestamp": 1797898642,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3b3e6900f672ec05d9a1",
+          "IdentityType": "steam_guid",
+          "DriverName": "Primo",
+          "LapTime": 93816,
+          "Cuts": 0,
+          "Sectors": [
+            18769,
+            51448,
+            23599
+          ],
+          "Timestamp": 1797898647,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 91306,
+          "Cuts": 0,
+          "Sectors": [
+            18968,
+            49343,
+            22995
+          ],
+          "Timestamp": 1797898727,
+          "CarModel": "ks_bmw_m4_gt3_2022",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-fe9327deed6b75f9e634",
+          "IdentityType": "steam_guid",
+          "DriverName": "hades",
+          "LapTime": 91387,
+          "Cuts": 0,
+          "Sectors": [
+            18977,
+            49397,
+            23013
+          ],
+          "Timestamp": 1797898731,
+          "CarModel": "ford_mustang_gt3_2024",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3e5a0cb479faa82ad920",
+          "IdentityType": "steam_guid",
+          "DriverName": "Arthur Justini",
+          "LapTime": 91901,
+          "Cuts": 0,
+          "Sectors": [
+            19267,
+            49351,
+            23283
+          ],
+          "Timestamp": 1797898734,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3b3e6900f672ec05d9a1",
+          "IdentityType": "steam_guid",
+          "DriverName": "Primo",
+          "LapTime": 95300,
+          "Cuts": 0,
+          "Sectors": [
+            20056,
+            51705,
+            23539
+          ],
+          "Timestamp": 1797898743,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 91247,
+          "Cuts": 0,
+          "Sectors": [
+            19351,
+            48758,
+            23138
+          ],
+          "Timestamp": 1797898818,
+          "CarModel": "ks_bmw_m4_gt3_2022",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-fe9327deed6b75f9e634",
+          "IdentityType": "steam_guid",
+          "DriverName": "hades",
+          "LapTime": 91041,
+          "Cuts": 0,
+          "Sectors": [
+            19090,
+            48983,
+            22968
+          ],
+          "Timestamp": 1797898822,
+          "CarModel": "ford_mustang_gt3_2024",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3e5a0cb479faa82ad920",
+          "IdentityType": "steam_guid",
+          "DriverName": "Arthur Justini",
+          "LapTime": 92153,
+          "Cuts": 0,
+          "Sectors": [
+            19280,
+            49613,
+            23260
+          ],
+          "Timestamp": 1797898826,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3b3e6900f672ec05d9a1",
+          "IdentityType": "steam_guid",
+          "DriverName": "Primo",
+          "LapTime": 94647,
+          "Cuts": 0,
+          "Sectors": [
+            19982,
+            51076,
+            23589
+          ],
+          "Timestamp": 1797898837,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 91037,
+          "Cuts": 0,
+          "Sectors": [
+            18961,
+            48780,
+            23296
+          ],
+          "Timestamp": 1797898909,
+          "CarModel": "ks_bmw_m4_gt3_2022",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-fe9327deed6b75f9e634",
+          "IdentityType": "steam_guid",
+          "DriverName": "hades",
+          "LapTime": 91871,
+          "Cuts": 0,
+          "Sectors": [
+            18980,
+            49789,
+            23102
+          ],
+          "Timestamp": 1797898914,
+          "CarModel": "ford_mustang_gt3_2024",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3e5a0cb479faa82ad920",
+          "IdentityType": "steam_guid",
+          "DriverName": "Arthur Justini",
+          "LapTime": 92522,
+          "Cuts": 0,
+          "Sectors": [
+            19137,
+            49464,
+            23921
+          ],
+          "Timestamp": 1797898918,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        },
+        {
+          "DriverId": "driver-3b3e6900f672ec05d9a1",
+          "IdentityType": "steam_guid",
+          "DriverName": "Primo",
+          "LapTime": 96065,
+          "Cuts": 0,
+          "Sectors": [
+            20011,
+            52056,
+            23998
+          ],
+          "Timestamp": 1797898933,
+          "CarModel": "porsche_992_gt3_r_2023",
+          "Tyre": "S8M"
+        }
+      ],
+      "Events": [
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1797898214,
+          "AfterSessionEnd": false,
+          "CarId": 12,
+          "OtherCarId": 22,
+          "Driver": {
+            "Id": "driver-3b3e6900f672ec05d9a1",
+            "IdentityType": "steam_guid",
+            "Name": "Primo"
+          },
+          "OtherDriver": {
+            "Id": "driver-fe9327deed6b75f9e634",
+            "IdentityType": "steam_guid",
+            "Name": "hades"
+          },
+          "WorldPosition": {
+            "X": -238.16682,
+            "Y": -10.59793,
+            "Z": 4.1637087
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1797898215,
+          "AfterSessionEnd": false,
+          "CarId": 22,
+          "OtherCarId": 12,
+          "Driver": {
+            "Id": "driver-fe9327deed6b75f9e634",
+            "IdentityType": "steam_guid",
+            "Name": "hades"
+          },
+          "OtherDriver": {
+            "Id": "driver-3b3e6900f672ec05d9a1",
+            "IdentityType": "steam_guid",
+            "Name": "Primo"
+          },
+          "WorldPosition": {
+            "X": -244.36926,
+            "Y": -9.891071,
+            "Z": 9.424978
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1797898371,
+          "AfterSessionEnd": false,
+          "CarId": 22,
+          "OtherCarId": 19,
+          "Driver": {
+            "Id": "driver-fe9327deed6b75f9e634",
+            "IdentityType": "steam_guid",
+            "Name": "hades"
+          },
+          "OtherDriver": {
+            "Id": "driver-3e5a0cb479faa82ad920",
+            "IdentityType": "steam_guid",
+            "Name": "Arthur Justini"
+          },
+          "WorldPosition": {
+            "X": -320.21545,
+            "Y": 15.939815,
+            "Z": 479.0725
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1797898371,
+          "AfterSessionEnd": false,
+          "CarId": 19,
+          "OtherCarId": 22,
+          "Driver": {
+            "Id": "driver-3e5a0cb479faa82ad920",
+            "IdentityType": "steam_guid",
+            "Name": "Arthur Justini"
+          },
+          "OtherDriver": {
+            "Id": "driver-fe9327deed6b75f9e634",
+            "IdentityType": "steam_guid",
+            "Name": "hades"
+          },
+          "WorldPosition": {
+            "X": -300.4472,
+            "Y": 13.958017,
+            "Z": 482.0317
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1797898391,
+          "AfterSessionEnd": false,
+          "CarId": 22,
+          "OtherCarId": 19,
+          "Driver": {
+            "Id": "driver-fe9327deed6b75f9e634",
+            "IdentityType": "steam_guid",
+            "Name": "hades"
+          },
+          "OtherDriver": {
+            "Id": "driver-3e5a0cb479faa82ad920",
+            "IdentityType": "steam_guid",
+            "Name": "Arthur Justini"
+          },
+          "WorldPosition": {
+            "X": 179.76042,
+            "Y": -16.22752,
+            "Z": -230.93884
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1797898391,
+          "AfterSessionEnd": false,
+          "CarId": 19,
+          "OtherCarId": 22,
+          "Driver": {
+            "Id": "driver-3e5a0cb479faa82ad920",
+            "IdentityType": "steam_guid",
+            "Name": "Arthur Justini"
+          },
+          "OtherDriver": {
+            "Id": "driver-fe9327deed6b75f9e634",
+            "IdentityType": "steam_guid",
+            "Name": "hades"
+          },
+          "WorldPosition": {
+            "X": 180.22253,
+            "Y": -16.01978,
+            "Z": -225.68518
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1797898914,
+          "AfterSessionEnd": true,
+          "CarId": 13,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -367.25317,
+            "Y": 19.838991,
+            "Z": 456.45596
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1797898919,
+          "AfterSessionEnd": true,
+          "CarId": 13,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -318.91852,
+            "Y": 18.248049,
+            "Z": 516.3026
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1797898921,
+          "AfterSessionEnd": true,
+          "CarId": 22,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-fe9327deed6b75f9e634",
+            "IdentityType": "steam_guid",
+            "Name": "hades"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -260.53714,
+            "Y": 16.268892,
+            "Z": 542.593
+          }
+        }
+      ]
+    },
     {
       "Type": "RACE",
       "Date": "2026-11-29T23:08:00-05:00",
@@ -51272,162 +52011,6 @@
             "X": 448.1033,
             "Y": 0.46394378,
             "Z": 119.914795
-          }
-        }
-      ]
-    },
-    {
-      "Type": "RACE",
-      "Date": "2026-11-21T19:46:00-05:00",
-      "SessionFile": "2026_11_21_19_46_RACE",
-      "TrackName": "miami_f1",
-      "TrackConfig": "layout_f1_2025",
-      "Result": [
-        {
-          "DriverId": "driver-daec84ea209127a8a053",
-          "IdentityType": "steam_guid",
-          "DriverName": "William Trostt",
-          "BestLap": 999999999,
-          "TotalTime": 247705,
-          "NumLaps": 2,
-          "GridPosition": 7,
-          "CarModel": "GTD_ferrari_296_gt3",
-          "Disqualified": false,
-          "HasPenalty": true
-        },
-        {
-          "DriverId": "driver-3b3e6900f672ec05d9a1",
-          "IdentityType": "steam_guid",
-          "DriverName": "Primo",
-          "BestLap": 119406,
-          "TotalTime": 366486,
-          "NumLaps": 3,
-          "GridPosition": 2,
-          "CarModel": "GTD_porsche_992_gt3_r",
-          "Disqualified": false,
-          "HasPenalty": true
-        }
-      ],
-      "Laps": [
-        {
-          "DriverId": "driver-3b3e6900f672ec05d9a1",
-          "IdentityType": "steam_guid",
-          "DriverName": "Primo",
-          "LapTime": 125330,
-          "Cuts": 0,
-          "Sectors": [
-            44808,
-            42664,
-            37858
-          ],
-          "Timestamp": 1795308106,
-          "CarModel": "GTD_porsche_992_gt3_r",
-          "Tyre": "D"
-        },
-        {
-          "DriverId": "driver-daec84ea209127a8a053",
-          "IdentityType": "steam_guid",
-          "DriverName": "William Trostt",
-          "LapTime": 126050,
-          "Cuts": 1,
-          "Sectors": [
-            46833,
-            42381,
-            36836
-          ],
-          "Timestamp": 1795308107,
-          "CarModel": "GTD_ferrari_296_gt3",
-          "Tyre": "D"
-        },
-        {
-          "DriverId": "driver-3b3e6900f672ec05d9a1",
-          "IdentityType": "steam_guid",
-          "DriverName": "Primo",
-          "LapTime": 119406,
-          "Cuts": 0,
-          "Sectors": [
-            39247,
-            42305,
-            37854
-          ],
-          "Timestamp": 1795308225,
-          "CarModel": "GTD_porsche_992_gt3_r",
-          "Tyre": "D"
-        },
-        {
-          "DriverId": "driver-daec84ea209127a8a053",
-          "IdentityType": "steam_guid",
-          "DriverName": "William Trostt",
-          "LapTime": 121710,
-          "Cuts": 1,
-          "Sectors": [
-            44660,
-            40667,
-            36383
-          ],
-          "Timestamp": 1795308229,
-          "CarModel": "GTD_ferrari_296_gt3",
-          "Tyre": "D"
-        },
-        {
-          "DriverId": "driver-3b3e6900f672ec05d9a1",
-          "IdentityType": "steam_guid",
-          "DriverName": "Primo",
-          "LapTime": 121819,
-          "Cuts": 1,
-          "Sectors": [
-            40670,
-            43678,
-            37471
-          ],
-          "Timestamp": 1795308347,
-          "CarModel": "GTD_porsche_992_gt3_r",
-          "Tyre": "D"
-        }
-      ],
-      "Events": [
-        {
-          "Type": "COLLISION_WITH_ENV",
-          "Timestamp": 1795308073,
-          "AfterSessionEnd": false,
-          "CarId": 14,
-          "OtherCarId": 0,
-          "Driver": {
-            "Id": "driver-daec84ea209127a8a053",
-            "IdentityType": "steam_guid",
-            "Name": "William Trostt"
-          },
-          "OtherDriver": {
-            "Id": "driver-7a115c3ef9b2810403c3",
-            "IdentityType": "name_fallback",
-            "Name": ""
-          },
-          "WorldPosition": {
-            "X": 837.64325,
-            "Y": -0.25049844,
-            "Z": -193.28285
-          }
-        },
-        {
-          "Type": "COLLISION_WITH_ENV",
-          "Timestamp": 1795308216,
-          "AfterSessionEnd": false,
-          "CarId": 1,
-          "OtherCarId": 0,
-          "Driver": {
-            "Id": "driver-3b3e6900f672ec05d9a1",
-            "IdentityType": "steam_guid",
-            "Name": "Primo"
-          },
-          "OtherDriver": {
-            "Id": "driver-7a115c3ef9b2810403c3",
-            "IdentityType": "name_fallback",
-            "Name": ""
-          },
-          "WorldPosition": {
-            "X": -365.73663,
-            "Y": 0.3581634,
-            "Z": -104.85339
           }
         }
       ]
