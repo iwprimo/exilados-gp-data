@@ -1,15 +1,3034 @@
 {
   "ok": true,
   "status": "online",
-  "generated_at": "2026-12-29T03:14:15.919671+00:00",
+  "generated_at": "2026-12-29T10:55:39.548357+00:00",
   "window_days": 30,
-  "race_count": 15,
+  "race_count": 17,
   "identity_summary": {
-    "steam_guid_captured": 60,
-    "name_fallback": 0,
+    "steam_guid_captured": 61,
+    "name_fallback": 1,
     "raw_steam_ids_public": false
   },
   "races": [
+    {
+      "Type": "RACE",
+      "Date": "2026-12-28T23:05:00-05:00",
+      "SessionFile": "2026_12_28_23_5_RACE",
+      "TrackName": "ks_nurburgring",
+      "TrackConfig": "layout_gp_b",
+      "Result": [
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "BestLap": 113651,
+          "TotalTime": 808294,
+          "NumLaps": 7,
+          "GridPosition": 1,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "BestLap": 112571,
+          "TotalTime": 804567,
+          "NumLaps": 7,
+          "GridPosition": 3,
+          "CarModel": "GTDE_CORVETTE_Z06_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "BestLap": 113858,
+          "TotalTime": 707179,
+          "NumLaps": 6,
+          "GridPosition": 2,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "BestLap": 112520,
+          "TotalTime": 685907,
+          "NumLaps": 5,
+          "GridPosition": 4,
+          "CarModel": "GTDE_MCLAREN_720S_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "BestLap": 113711,
+          "TotalTime": 355739,
+          "NumLaps": 3,
+          "GridPosition": 13,
+          "CarModel": "GTDE_MERCEDES_AMG_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        }
+      ],
+      "Laps": [
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 120324,
+          "Cuts": 0,
+          "Sectors": [
+            41069,
+            40446,
+            38809
+          ],
+          "Timestamp": 1798516396,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 120636,
+          "Cuts": 0,
+          "Sectors": [
+            41629,
+            39978,
+            39029
+          ],
+          "Timestamp": 1798516396,
+          "CarModel": "GTDE_CORVETTE_Z06_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 120864,
+          "Cuts": 0,
+          "Sectors": [
+            42366,
+            39730,
+            38768
+          ],
+          "Timestamp": 1798516396,
+          "CarModel": "GTDE_MCLAREN_720S_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 122412,
+          "Cuts": 0,
+          "Sectors": [
+            43896,
+            39892,
+            38624
+          ],
+          "Timestamp": 1798516398,
+          "CarModel": "GTDE_MERCEDES_AMG_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 129191,
+          "Cuts": 0,
+          "Sectors": [
+            49667,
+            41130,
+            38394
+          ],
+          "Timestamp": 1798516405,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 113863,
+          "Cuts": 0,
+          "Sectors": [
+            35685,
+            39842,
+            38336
+          ],
+          "Timestamp": 1798516510,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 114263,
+          "Cuts": 0,
+          "Sectors": [
+            35864,
+            39592,
+            38807
+          ],
+          "Timestamp": 1798516510,
+          "CarModel": "GTDE_CORVETTE_Z06_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 119695,
+          "Cuts": 0,
+          "Sectors": [
+            36504,
+            39582,
+            43609
+          ],
+          "Timestamp": 1798516518,
+          "CarModel": "GTDE_MERCEDES_AMG_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 115338,
+          "Cuts": 0,
+          "Sectors": [
+            36443,
+            39600,
+            39295
+          ],
+          "Timestamp": 1798516520,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 166946,
+          "Cuts": 0,
+          "Sectors": [
+            88489,
+            39816,
+            38641
+          ],
+          "Timestamp": 1798516622,
+          "CarModel": "GTDE_MCLAREN_720S_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 114436,
+          "Cuts": 0,
+          "Sectors": [
+            35776,
+            39838,
+            38822
+          ],
+          "Timestamp": 1798516624,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 114005,
+          "Cuts": 0,
+          "Sectors": [
+            35521,
+            39753,
+            38731
+          ],
+          "Timestamp": 1798516624,
+          "CarModel": "GTDE_CORVETTE_Z06_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 113711,
+          "Cuts": 0,
+          "Sectors": [
+            35925,
+            39644,
+            38142
+          ],
+          "Timestamp": 1798516631,
+          "CarModel": "GTDE_MERCEDES_AMG_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 119020,
+          "Cuts": 0,
+          "Sectors": [
+            39694,
+            40986,
+            38340
+          ],
+          "Timestamp": 1798516639,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 113808,
+          "Cuts": 0,
+          "Sectors": [
+            35705,
+            39366,
+            38737
+          ],
+          "Timestamp": 1798516736,
+          "CarModel": "GTDE_MCLAREN_720S_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 114945,
+          "Cuts": 0,
+          "Sectors": [
+            36185,
+            39884,
+            38876
+          ],
+          "Timestamp": 1798516739,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 115005,
+          "Cuts": 0,
+          "Sectors": [
+            36052,
+            40594,
+            38359
+          ],
+          "Timestamp": 1798516739,
+          "CarModel": "GTDE_CORVETTE_Z06_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 114094,
+          "Cuts": 0,
+          "Sectors": [
+            36132,
+            39743,
+            38219
+          ],
+          "Timestamp": 1798516753,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 112976,
+          "Cuts": 0,
+          "Sectors": [
+            35797,
+            39236,
+            37943
+          ],
+          "Timestamp": 1798516849,
+          "CarModel": "GTDE_MCLAREN_720S_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 113651,
+          "Cuts": 0,
+          "Sectors": [
+            35590,
+            39794,
+            38267
+          ],
+          "Timestamp": 1798516853,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 113705,
+          "Cuts": 0,
+          "Sectors": [
+            35603,
+            39672,
+            38430
+          ],
+          "Timestamp": 1798516853,
+          "CarModel": "GTDE_CORVETTE_Z06_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 115764,
+          "Cuts": 0,
+          "Sectors": [
+            36343,
+            41135,
+            38286
+          ],
+          "Timestamp": 1798516869,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 112520,
+          "Cuts": 0,
+          "Sectors": [
+            35494,
+            39276,
+            37750
+          ],
+          "Timestamp": 1798516961,
+          "CarModel": "GTDE_MCLAREN_720S_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 114483,
+          "Cuts": 1,
+          "Sectors": [
+            36444,
+            40014,
+            38025
+          ],
+          "Timestamp": 1798516968,
+          "CarModel": "GTDE_CORVETTE_Z06_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 115779,
+          "Cuts": 0,
+          "Sectors": [
+            36556,
+            40190,
+            39033
+          ],
+          "Timestamp": 1798516968,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 113858,
+          "Cuts": 0,
+          "Sectors": [
+            35972,
+            39758,
+            38128
+          ],
+          "Timestamp": 1798516983,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 112571,
+          "Cuts": 0,
+          "Sectors": [
+            35379,
+            39510,
+            37682
+          ],
+          "Timestamp": 1798517080,
+          "CarModel": "GTDE_CORVETTE_Z06_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 115375,
+          "Cuts": 0,
+          "Sectors": [
+            36044,
+            40474,
+            38857
+          ],
+          "Timestamp": 1798517084,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        }
+      ],
+      "Events": [
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798516319,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -106.33926,
+            "Y": 50.367607,
+            "Z": -29.89153
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516373,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -381.50134,
+            "Y": 35.83046,
+            "Z": -141.12354
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516373,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": -382.15976,
+            "Y": 35.53718,
+            "Z": -147.97227
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516408,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 9,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "WorldPosition": {
+            "X": -19.361162,
+            "Y": 54.126583,
+            "Z": -162.09961
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516411,
+          "AfterSessionEnd": false,
+          "CarId": 9,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": -20.146255,
+            "Y": 53.878216,
+            "Z": -158.1233
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798516416,
+          "AfterSessionEnd": false,
+          "CarId": 9,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -56.50207,
+            "Y": 50.644936,
+            "Z": -144.66998
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516458,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": 205.85497,
+            "Y": 8.9351225,
+            "Z": 822.87744
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516458,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": 205.11139,
+            "Y": 8.8866005,
+            "Z": 823.21234
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798516487,
+          "AfterSessionEnd": false,
+          "CarId": 8,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-b466b0c42dabdb2262fc",
+            "IdentityType": "steam_guid",
+            "Name": "Peralta"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -369.31458,
+            "Y": 36.939854,
+            "Z": -111.66411
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798516524,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -17.486368,
+            "Y": 63.63695,
+            "Z": -773.3893
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516613,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -186.433,
+            "Y": 50.695156,
+            "Z": -741.62805
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516613,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": -177.6813,
+            "Y": 56.69428,
+            "Z": -849.9293
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516658,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -133.50249,
+            "Y": 50.12398,
+            "Z": -107.89548
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516658,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": -129.51607,
+            "Y": 50.435535,
+            "Z": -104.575134
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516673,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": 262.1036,
+            "Y": 36.718727,
+            "Z": 248.18791
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516673,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": 258.5489,
+            "Y": 36.83978,
+            "Z": 245.7896
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516883,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -171.87514,
+            "Y": 49.193916,
+            "Z": -121.96886
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516883,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": -214.80965,
+            "Y": 48.543903,
+            "Z": -98.39186
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516888,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -155.48499,
+            "Y": 49.62822,
+            "Z": -121.984146
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516888,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": -138.9722,
+            "Y": 50.44281,
+            "Z": -116.94114
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516898,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": 240.06783,
+            "Y": 38.125103,
+            "Z": 241.60742
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516898,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": 233.3378,
+            "Y": 38.359474,
+            "Z": 241.8232
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516933,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -134.57162,
+            "Y": 50.377884,
+            "Z": 26.114973
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516933,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": -130.12228,
+            "Y": 50.175026,
+            "Z": 29.54657
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516938,
+          "AfterSessionEnd": false,
+          "CarId": 6,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -179.91612,
+            "Y": 50.81999,
+            "Z": 18.993687
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798516938,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 6,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": -176.2461,
+            "Y": 50.757507,
+            "Z": 18.794254
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798516994,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": 7.414388,
+            "Y": 60.041245,
+            "Z": -328.7012
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798516999,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -43.442684,
+            "Y": 52.116673,
+            "Z": -140.00005
+          }
+        }
+      ]
+    },
+    {
+      "Type": "RACE",
+      "Date": "2026-12-28T22:28:00-05:00",
+      "SessionFile": "2026_12_28_22_28_RACE",
+      "TrackName": "lilski_watkins_glen",
+      "TrackConfig": "boot",
+      "Result": [
+        {
+          "DriverId": "driver-a911d424615f27453d46",
+          "IdentityType": "steam_guid",
+          "DriverName": "LuisinnX",
+          "BestLap": 103721,
+          "TotalTime": 753338,
+          "NumLaps": 7,
+          "GridPosition": 3,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-7abedc209a19210f1a7a",
+          "IdentityType": "steam_guid",
+          "DriverName": "Isaque Arena",
+          "BestLap": 102219,
+          "TotalTime": 753976,
+          "NumLaps": 7,
+          "GridPosition": 1,
+          "CarModel": "GTDE_PORSCHE_992_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "BestLap": 102108,
+          "TotalTime": 750334,
+          "NumLaps": 7,
+          "GridPosition": 6,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "BestLap": 102960,
+          "TotalTime": 750860,
+          "NumLaps": 7,
+          "GridPosition": 4,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "BestLap": 102876,
+          "TotalTime": 753570,
+          "NumLaps": 7,
+          "GridPosition": 2,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "BestLap": 102162,
+          "TotalTime": 754134,
+          "NumLaps": 7,
+          "GridPosition": 5,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "BestLap": 102901,
+          "TotalTime": 754989,
+          "NumLaps": 7,
+          "GridPosition": 7,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Disqualified": false,
+          "HasPenalty": true
+        }
+      ],
+      "Laps": [
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 108954,
+          "Cuts": 0,
+          "Sectors": [
+            29664,
+            38979,
+            40311
+          ],
+          "Timestamp": 1798514208,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-a911d424615f27453d46",
+          "IdentityType": "steam_guid",
+          "DriverName": "LuisinnX",
+          "LapTime": 111143,
+          "Cuts": 0,
+          "Sectors": [
+            30737,
+            39632,
+            40774
+          ],
+          "Timestamp": 1798514210,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-7abedc209a19210f1a7a",
+          "IdentityType": "steam_guid",
+          "DriverName": "Isaque Arena",
+          "LapTime": 111426,
+          "Cuts": 0,
+          "Sectors": [
+            30844,
+            39676,
+            40906
+          ],
+          "Timestamp": 1798514210,
+          "CarModel": "GTDE_PORSCHE_992_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 113489,
+          "Cuts": 0,
+          "Sectors": [
+            32822,
+            39997,
+            40670
+          ],
+          "Timestamp": 1798514212,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 114057,
+          "Cuts": 0,
+          "Sectors": [
+            33790,
+            39713,
+            40554
+          ],
+          "Timestamp": 1798514213,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 114488,
+          "Cuts": 0,
+          "Sectors": [
+            31594,
+            39964,
+            42930
+          ],
+          "Timestamp": 1798514213,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 135210,
+          "Cuts": 0,
+          "Sectors": [
+            56325,
+            38677,
+            40208
+          ],
+          "Timestamp": 1798514234,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 103135,
+          "Cuts": 0,
+          "Sectors": [
+            24250,
+            38849,
+            40036
+          ],
+          "Timestamp": 1798514311,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-7abedc209a19210f1a7a",
+          "IdentityType": "steam_guid",
+          "DriverName": "Isaque Arena",
+          "LapTime": 102563,
+          "Cuts": 0,
+          "Sectors": [
+            24394,
+            38074,
+            40095
+          ],
+          "Timestamp": 1798514313,
+          "CarModel": "GTDE_PORSCHE_992_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-a911d424615f27453d46",
+          "IdentityType": "steam_guid",
+          "DriverName": "LuisinnX",
+          "LapTime": 104191,
+          "Cuts": 0,
+          "Sectors": [
+            24771,
+            39100,
+            40320
+          ],
+          "Timestamp": 1798514314,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 102937,
+          "Cuts": 0,
+          "Sectors": [
+            24425,
+            38660,
+            39852
+          ],
+          "Timestamp": 1798514316,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 103548,
+          "Cuts": 0,
+          "Sectors": [
+            24150,
+            39145,
+            40253
+          ],
+          "Timestamp": 1798514317,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 106851,
+          "Cuts": 0,
+          "Sectors": [
+            27731,
+            38871,
+            40249
+          ],
+          "Timestamp": 1798514319,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 103122,
+          "Cuts": 0,
+          "Sectors": [
+            24313,
+            38750,
+            40059
+          ],
+          "Timestamp": 1798514337,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 103402,
+          "Cuts": 0,
+          "Sectors": [
+            24414,
+            38866,
+            40122
+          ],
+          "Timestamp": 1798514414,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-7abedc209a19210f1a7a",
+          "IdentityType": "steam_guid",
+          "DriverName": "Isaque Arena",
+          "LapTime": 102927,
+          "Cuts": 0,
+          "Sectors": [
+            24357,
+            38421,
+            40149
+          ],
+          "Timestamp": 1798514416,
+          "CarModel": "GTDE_PORSCHE_992_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-a911d424615f27453d46",
+          "IdentityType": "steam_guid",
+          "DriverName": "LuisinnX",
+          "LapTime": 103721,
+          "Cuts": 0,
+          "Sectors": [
+            24450,
+            39014,
+            40257
+          ],
+          "Timestamp": 1798514418,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 102569,
+          "Cuts": 0,
+          "Sectors": [
+            24229,
+            38579,
+            39761
+          ],
+          "Timestamp": 1798514418,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 102960,
+          "Cuts": 0,
+          "Sectors": [
+            24182,
+            38700,
+            40078
+          ],
+          "Timestamp": 1798514420,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 103077,
+          "Cuts": 0,
+          "Sectors": [
+            24218,
+            38701,
+            40158
+          ],
+          "Timestamp": 1798514422,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 102172,
+          "Cuts": 0,
+          "Sectors": [
+            24349,
+            38173,
+            39650
+          ],
+          "Timestamp": 1798514439,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 102876,
+          "Cuts": 0,
+          "Sectors": [
+            24090,
+            38700,
+            40086
+          ],
+          "Timestamp": 1798514517,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-7abedc209a19210f1a7a",
+          "IdentityType": "steam_guid",
+          "DriverName": "Isaque Arena",
+          "LapTime": 102802,
+          "Cuts": 0,
+          "Sectors": [
+            24380,
+            38246,
+            40176
+          ],
+          "Timestamp": 1798514518,
+          "CarModel": "GTDE_PORSCHE_992_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 102108,
+          "Cuts": 0,
+          "Sectors": [
+            24082,
+            38219,
+            39807
+          ],
+          "Timestamp": 1798514520,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-a911d424615f27453d46",
+          "IdentityType": "steam_guid",
+          "DriverName": "LuisinnX",
+          "LapTime": 104128,
+          "Cuts": 0,
+          "Sectors": [
+            24527,
+            39164,
+            40437
+          ],
+          "Timestamp": 1798514522,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 103265,
+          "Cuts": 0,
+          "Sectors": [
+            24313,
+            38475,
+            40477
+          ],
+          "Timestamp": 1798514523,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 102901,
+          "Cuts": 0,
+          "Sectors": [
+            24290,
+            38565,
+            40046
+          ],
+          "Timestamp": 1798514525,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 102587,
+          "Cuts": 0,
+          "Sectors": [
+            24220,
+            38493,
+            39874
+          ],
+          "Timestamp": 1798514542,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 103176,
+          "Cuts": 0,
+          "Sectors": [
+            24106,
+            38902,
+            40168
+          ],
+          "Timestamp": 1798514620,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-7abedc209a19210f1a7a",
+          "IdentityType": "steam_guid",
+          "DriverName": "Isaque Arena",
+          "LapTime": 102219,
+          "Cuts": 0,
+          "Sectors": [
+            24274,
+            38151,
+            39794
+          ],
+          "Timestamp": 1798514621,
+          "CarModel": "GTDE_PORSCHE_992_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 102136,
+          "Cuts": 0,
+          "Sectors": [
+            24093,
+            38317,
+            39726
+          ],
+          "Timestamp": 1798514622,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 103237,
+          "Cuts": 0,
+          "Sectors": [
+            24113,
+            38566,
+            40558
+          ],
+          "Timestamp": 1798514626,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-a911d424615f27453d46",
+          "IdentityType": "steam_guid",
+          "DriverName": "LuisinnX",
+          "LapTime": 105085,
+          "Cuts": 0,
+          "Sectors": [
+            24472,
+            39758,
+            40855
+          ],
+          "Timestamp": 1798514627,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 103290,
+          "Cuts": 0,
+          "Sectors": [
+            24233,
+            38552,
+            40505
+          ],
+          "Timestamp": 1798514628,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 102162,
+          "Cuts": 0,
+          "Sectors": [
+            24204,
+            38177,
+            39781
+          ],
+          "Timestamp": 1798514644,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 123243,
+          "Cuts": 0,
+          "Sectors": [
+            24162,
+            44797,
+            54284
+          ],
+          "Timestamp": 1798514746,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 119984,
+          "Cuts": 0,
+          "Sectors": [
+            24359,
+            41094,
+            54531
+          ],
+          "Timestamp": 1798514746,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-a911d424615f27453d46",
+          "IdentityType": "steam_guid",
+          "DriverName": "LuisinnX",
+          "LapTime": 119706,
+          "Cuts": 0,
+          "Sectors": [
+            24643,
+            40297,
+            54766
+          ],
+          "Timestamp": 1798514747,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-7abedc209a19210f1a7a",
+          "IdentityType": "steam_guid",
+          "DriverName": "Isaque Arena",
+          "LapTime": 126603,
+          "Cuts": 0,
+          "Sectors": [
+            24083,
+            49024,
+            53496
+          ],
+          "Timestamp": 1798514747,
+          "CarModel": "GTDE_PORSCHE_992_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 127426,
+          "Cuts": 0,
+          "Sectors": [
+            24376,
+            53131,
+            49919
+          ],
+          "Timestamp": 1798514748,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 104967,
+          "Cuts": 0,
+          "Sectors": [
+            24353,
+            37927,
+            42687
+          ],
+          "Timestamp": 1798514749,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 121972,
+          "Cuts": 0,
+          "Sectors": [
+            24236,
+            39556,
+            58180
+          ],
+          "Timestamp": 1798514750,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-242c2bfc018e379394ef",
+          "IdentityType": "steam_guid",
+          "DriverName": "Shadow®™",
+          "LapTime": 103382,
+          "Cuts": 0,
+          "Sectors": [
+            24381,
+            38565,
+            40436
+          ],
+          "Timestamp": 1798514849,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-4bff70aba5b75d5c0fe0",
+          "IdentityType": "steam_guid",
+          "DriverName": "César Ferreira",
+          "LapTime": 103435,
+          "Cuts": 0,
+          "Sectors": [
+            24316,
+            38849,
+            40270
+          ],
+          "Timestamp": 1798514850,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-a911d424615f27453d46",
+          "IdentityType": "steam_guid",
+          "DriverName": "LuisinnX",
+          "LapTime": 105425,
+          "Cuts": 0,
+          "Sectors": [
+            24803,
+            39429,
+            41193
+          ],
+          "Timestamp": 1798514852,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-89def28036d6be47eb47",
+          "IdentityType": "steam_guid",
+          "DriverName": "joao Lucas",
+          "LapTime": 104671,
+          "Cuts": 0,
+          "Sectors": [
+            24161,
+            39502,
+            41008
+          ],
+          "Timestamp": 1798514852,
+          "CarModel": "GTDE_LAMBORGHINI_TEMERARIO_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-7abedc209a19210f1a7a",
+          "IdentityType": "steam_guid",
+          "DriverName": "Isaque Arena",
+          "LapTime": 105529,
+          "Cuts": 0,
+          "Sectors": [
+            24961,
+            39460,
+            41108
+          ],
+          "Timestamp": 1798514853,
+          "CarModel": "GTDE_PORSCHE_992_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-b466b0c42dabdb2262fc",
+          "IdentityType": "steam_guid",
+          "DriverName": "Peralta",
+          "LapTime": 103986,
+          "Cuts": 0,
+          "Sectors": [
+            24336,
+            38686,
+            40964
+          ],
+          "Timestamp": 1798514853,
+          "CarModel": "GTDE_FERRARI_296_PHILTV",
+          "Tyre": "D"
+        },
+        {
+          "DriverId": "driver-09512a857c038a3dcba4",
+          "IdentityType": "steam_guid",
+          "DriverName": "DieggoSena",
+          "LapTime": 103496,
+          "Cuts": 0,
+          "Sectors": [
+            24441,
+            38637,
+            40418
+          ],
+          "Timestamp": 1798514854,
+          "CarModel": "GTDE_BMW_M4_PHILTV",
+          "Tyre": "D"
+        }
+      ],
+      "Events": [
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514110,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 1,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "WorldPosition": {
+            "X": -408.1997,
+            "Y": -0.7850737,
+            "Z": -891.62616
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514123,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 12,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": 16.452555,
+            "Y": -7.64038,
+            "Z": -723.471
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514124,
+          "AfterSessionEnd": false,
+          "CarId": 4,
+          "OtherCarId": 12,
+          "Driver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": 56.843346,
+            "Y": -1.1996517,
+            "Z": -634.70044
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514124,
+          "AfterSessionEnd": false,
+          "CarId": 4,
+          "OtherCarId": 25,
+          "Driver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "OtherDriver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "WorldPosition": {
+            "X": 57.798763,
+            "Y": -1.1037402,
+            "Z": -633.523
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514126,
+          "AfterSessionEnd": false,
+          "CarId": 12,
+          "OtherCarId": 25,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "WorldPosition": {
+            "X": 60.33811,
+            "Y": 0.47151417,
+            "Z": -624.5947
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514126,
+          "AfterSessionEnd": false,
+          "CarId": 12,
+          "OtherCarId": 4,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "WorldPosition": {
+            "X": 48.508816,
+            "Y": -2.1602483,
+            "Z": -648.865
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514126,
+          "AfterSessionEnd": false,
+          "CarId": 12,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": 71.20038,
+            "Y": 1.6768714,
+            "Z": -602.0809
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514128,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 12,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "WorldPosition": {
+            "X": 57.13641,
+            "Y": -0.8442133,
+            "Z": -632.75775
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514128,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 4,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "WorldPosition": {
+            "X": 52.312954,
+            "Y": -1.2277067,
+            "Z": -641.3114
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514128,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": 80.64327,
+            "Y": 1.2400645,
+            "Z": -593.55853
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514169,
+          "AfterSessionEnd": false,
+          "CarId": 4,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -378.17432,
+            "Y": -6.9353724,
+            "Z": 708.8289
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514194,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 3,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "WorldPosition": {
+            "X": -85.89337,
+            "Y": 9.218829,
+            "Z": -27.086226
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514194,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 1,
+          "Driver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "OtherDriver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "WorldPosition": {
+            "X": -84.91081,
+            "Y": 9.249986,
+            "Z": -22.587023
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514208,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -461.4424,
+            "Y": 10.039075,
+            "Z": -328.95602
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514209,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -462.40326,
+            "Y": 10.185049,
+            "Z": -317.6698
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514239,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 3,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "WorldPosition": {
+            "X": 246.70476,
+            "Y": 10.401888,
+            "Z": -81.654945
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514239,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 1,
+          "Driver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "OtherDriver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "WorldPosition": {
+            "X": 246.7296,
+            "Y": 10.709847,
+            "Z": -81.57076
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514303,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -53.213993,
+            "Y": 9.292289,
+            "Z": 112.17995
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514318,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -461.90393,
+            "Y": 10.115903,
+            "Z": -323.48975
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514451,
+          "AfterSessionEnd": false,
+          "CarId": 12,
+          "OtherCarId": 3,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "WorldPosition": {
+            "X": 231.79756,
+            "Y": 18.651596,
+            "Z": 240.53865
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514579,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 4,
+          "Driver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "OtherDriver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "WorldPosition": {
+            "X": -239.61902,
+            "Y": -22.235369,
+            "Z": 709.2646
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514649,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": 241.51613,
+            "Y": 12.5458555,
+            "Z": -9.31928
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514651,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 1,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "WorldPosition": {
+            "X": 241.54767,
+            "Y": 12.202057,
+            "Z": -8.148345
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514654,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": 237.46971,
+            "Y": 17.890125,
+            "Z": 211.4383
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514654,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": 241.28273,
+            "Y": 18.481827,
+            "Z": 209.59856
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514656,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 1,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "WorldPosition": {
+            "X": 240.71147,
+            "Y": 18.39433,
+            "Z": 214.0838
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514659,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": 256.4109,
+            "Y": 18.777563,
+            "Z": 233.95659
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514721,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 1,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "WorldPosition": {
+            "X": -183.18257,
+            "Y": 3.0946736,
+            "Z": 195.97093
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514724,
+          "AfterSessionEnd": false,
+          "CarId": 4,
+          "OtherCarId": 3,
+          "Driver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "OtherDriver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "WorldPosition": {
+            "X": -150.67506,
+            "Y": 5.481294,
+            "Z": 209.45148
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514724,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -183.66574,
+            "Y": 3.020026,
+            "Z": 195.76242
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514724,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 4,
+          "Driver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "OtherDriver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "WorldPosition": {
+            "X": -74.76778,
+            "Y": 9.189885,
+            "Z": 198.36841
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514728,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 1,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "WorldPosition": {
+            "X": -64.813995,
+            "Y": 9.47566,
+            "Z": 183.84932
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514728,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -57.93903,
+            "Y": 9.154697,
+            "Z": 114.757576
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514729,
+          "AfterSessionEnd": false,
+          "CarId": 4,
+          "OtherCarId": 3,
+          "Driver": {
+            "Id": "driver-4bff70aba5b75d5c0fe0",
+            "IdentityType": "steam_guid",
+            "Name": "César Ferreira"
+          },
+          "OtherDriver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "WorldPosition": {
+            "X": -76.20488,
+            "Y": 9.160448,
+            "Z": 199.14104
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514729,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 25,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "WorldPosition": {
+            "X": -65.64542,
+            "Y": 9.433576,
+            "Z": 185.4582
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514731,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 25,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "WorldPosition": {
+            "X": -57.519356,
+            "Y": 9.213788,
+            "Z": 112.01731
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514731,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -55.124924,
+            "Y": 9.352982,
+            "Z": 100.01362
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514733,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -58.27859,
+            "Y": 8.97293,
+            "Z": 112.552864
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514733,
+          "AfterSessionEnd": false,
+          "CarId": 25,
+          "OtherCarId": 11,
+          "Driver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "OtherDriver": {
+            "Id": "driver-b466b0c42dabdb2262fc",
+            "IdentityType": "steam_guid",
+            "Name": "Peralta"
+          },
+          "WorldPosition": {
+            "X": -68.37401,
+            "Y": 8.85132,
+            "Z": 80.336174
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514733,
+          "AfterSessionEnd": false,
+          "CarId": 11,
+          "OtherCarId": 25,
+          "Driver": {
+            "Id": "driver-b466b0c42dabdb2262fc",
+            "IdentityType": "steam_guid",
+            "Name": "Peralta"
+          },
+          "OtherDriver": {
+            "Id": "driver-09512a857c038a3dcba4",
+            "IdentityType": "steam_guid",
+            "Name": "DieggoSena"
+          },
+          "WorldPosition": {
+            "X": -68.14437,
+            "Y": 9.171315,
+            "Z": 80.74989
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514733,
+          "AfterSessionEnd": false,
+          "CarId": 11,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-b466b0c42dabdb2262fc",
+            "IdentityType": "steam_guid",
+            "Name": "Peralta"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -71.83159,
+            "Y": 8.680704,
+            "Z": 31.32634
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514764,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": 16.604897,
+            "Y": -4.733605,
+            "Z": -689.51544
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514769,
+          "AfterSessionEnd": false,
+          "CarId": 1,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-7abedc209a19210f1a7a",
+            "IdentityType": "steam_guid",
+            "Name": "Isaque Arena"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": 28.678223,
+            "Y": -2.2820485,
+            "Z": -660.9823
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514824,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -387.8236,
+            "Y": 3.2658284,
+            "Z": 131.75652
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514826,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 3,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "WorldPosition": {
+            "X": -387.6705,
+            "Y": 3.3499537,
+            "Z": 131.691
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514831,
+          "AfterSessionEnd": false,
+          "CarId": 12,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-242c2bfc018e379394ef",
+            "IdentityType": "steam_guid",
+            "Name": "Shadow®™"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -50.455177,
+            "Y": 9.386839,
+            "Z": 124.96517
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_ENV",
+          "Timestamp": 1798514849,
+          "AfterSessionEnd": false,
+          "CarId": 3,
+          "OtherCarId": 0,
+          "Driver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "OtherDriver": {
+            "Id": "driver-7a115c3ef9b2810403c3",
+            "IdentityType": "name_fallback",
+            "Name": ""
+          },
+          "WorldPosition": {
+            "X": -462.36255,
+            "Y": 10.204266,
+            "Z": -318.0236
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514851,
+          "AfterSessionEnd": false,
+          "CarId": 2,
+          "OtherCarId": 3,
+          "Driver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "OtherDriver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "WorldPosition": {
+            "X": -442.38214,
+            "Y": 7.8663177,
+            "Z": -466.79385
+          }
+        },
+        {
+          "Type": "COLLISION_WITH_CAR",
+          "Timestamp": 1798514854,
+          "AfterSessionEnd": true,
+          "CarId": 3,
+          "OtherCarId": 2,
+          "Driver": {
+            "Id": "driver-a911d424615f27453d46",
+            "IdentityType": "steam_guid",
+            "Name": "LuisinnX"
+          },
+          "OtherDriver": {
+            "Id": "driver-89def28036d6be47eb47",
+            "IdentityType": "steam_guid",
+            "Name": "joao Lucas"
+          },
+          "WorldPosition": {
+            "X": -442.55426,
+            "Y": 7.867163,
+            "Z": -466.29465
+          }
+        }
+      ]
+    },
     {
       "Type": "RACE",
       "Date": "2026-12-21T19:22:00-05:00",
